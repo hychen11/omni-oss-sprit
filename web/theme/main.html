@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{#- 页头：标题上方一行小字，写所属分组（逐日计划 / 日志 / 笔记）。
+    和 MLSys 笔记站同一个结构，只是这里没有章号。 -#}
+{% block content %}
+  {% if page and page.parent and page.file.name != "index" %}
+    <p class="mls-kicker">{{ page.parent.title }}</p>
+  {% endif %}
+  {{ super() }}
+{% endblock %}

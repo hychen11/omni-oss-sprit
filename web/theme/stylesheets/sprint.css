@@ -1,0 +1,175 @@
+/* ============================================================
+   本站补充样式。配色只用 extra.css（与 MLSys 笔记站同一份）里的 --mls-* 变量，
+   不新增颜色，两个站浅色 / 深色都一致。
+   ============================================================ */
+
+/* 左栏不编章号：这里的分组是周和日期，不是章节 */
+.md-nav--primary .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item > .md-nav__link::before {
+  content: none !important;
+}
+
+/* ---------- 首页：周期 / 预算 / 今天 ---------- */
+.md-typeset .mls-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 1.1rem 0 0;
+  max-width: 40rem;
+}
+.md-typeset .mls-hero .mls-stat {
+  display: flex;
+  gap: 0.8rem;
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: var(--mls-text);
+}
+.md-typeset .mls-hero .mls-stat > span:last-child {
+  min-width: 0;
+}
+.md-typeset .mls-stat[hidden] {
+  display: none;
+}
+.mls-stat__k {
+  flex-shrink: 0;
+  width: 4.2rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.95;
+  color: var(--mls-faint);
+}
+
+/* ---------- 首页：并行线卡片 ---------- */
+.md-typeset .mls-lanes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+.md-typeset .mls-lane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.85rem 0.95rem 0.95rem;
+  background: var(--mls-card);
+  border: 1px solid var(--mls-line);
+  border-radius: 12px;
+}
+.mls-lane__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.mls-lane__title {
+  font-size: 0.8rem;
+  font-weight: 620;
+  line-height: 1.4;
+}
+.mls-lane__share {
+  flex-shrink: 0;
+  font-family: var(--md-code-font-family);
+  font-size: 0.55rem;
+  color: var(--mls-muted);
+}
+.md-typeset .mls-lane p {
+  margin: 0;
+}
+.md-typeset .mls-lane__who {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--mls-faint);
+}
+.md-typeset .mls-lane__goal {
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--mls-muted);
+}
+.md-typeset .mls-lane__goal strong,
+.md-typeset .mls-lane__goal code {
+  color: var(--mls-text);
+}
+
+/* ---------- 进度条（并行线占比、每周勾选进度） ---------- */
+.md-typeset .mls-progress {
+  display: block;
+  height: 4px;
+  margin: 0.35rem 0 0.15rem;
+  border-radius: 999px;
+  background: var(--mls-line);
+  overflow: hidden;
+}
+.md-typeset .mls-progress > span {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  border-radius: 999px;
+  background: var(--mls-accent);
+}
+
+/* 周卡片：当前这周描一圈强调色（sprint.js 加 .mls-current） */
+.md-typeset a.mls-card.mls-current {
+  border-color: var(--mls-accent);
+  box-shadow: 0 0 0 1px var(--mls-accent);
+}
+.md-typeset a.mls-card.mls-current .mls-card__n:first-child::after {
+  content: " · 本周";
+  color: var(--mls-accent);
+  font-weight: 600;
+}
+
+/* ---------- 逐日计划：日期标题与任务 ---------- */
+.md-typeset h2.mls-day {
+  margin-top: 2.2em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--mls-line);
+  font-size: 1rem;
+}
+/* 今天（sprint.js 按访问者本地日期加 .mls-today） */
+.md-typeset h2.mls-day.mls-today {
+  color: var(--mls-accent);
+  border-bottom-color: var(--mls-accent);
+}
+.md-typeset h2.mls-day.mls-today::after {
+  content: "今天";
+  display: inline-block;
+  margin-left: 0.6em;
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  background: var(--mls-accent-soft);
+  color: var(--mls-accent);
+  font-size: 0.55rem;
+  font-weight: 600;
+  vertical-align: 0.25em;
+}
+
+/* 勾选框：未勾灰边，勾上用强调色，已完成的任务文字变淡 */
+.md-typeset .task-list-item {
+  margin-bottom: 0.35em;
+}
+.md-typeset .task-list-control .task-list-indicator::before {
+  background-color: var(--mls-line);
+}
+.md-typeset .task-list-control [type="checkbox"]:checked + .task-list-indicator::before {
+  background-color: var(--mls-accent);
+}
+.md-typeset .task-list-item:has(> .task-list-control [type="checkbox"]:checked) {
+  color: var(--mls-muted);
+}
+
+/* ---------- 日志 ---------- */
+.md-typeset .mls-daylink {
+  display: inline-block;
+  margin: -0.6em 0 1.2em;
+  font-size: 0.68rem;
+  font-weight: 550;
+}
+
+/* ---------- 指向仓库外的本地路径（如 ../zero-sglang/ROADMAP.md）：不可点，虚线提示 ---------- */
+.md-typeset .mls-local {
+  color: var(--mls-muted);
+  border-bottom: 1px dashed var(--mls-faint);
+  cursor: help;
+}

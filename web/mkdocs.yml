@@ -1,0 +1,126 @@
+site_name: omni 开源冲刺
+site_description: 2026 年 12 月 sglang-omni 开源冲刺：目标、逐日计划、PR 追踪与每日日志
+site_url: https://hychen11.github.io/omni-oss-sprit/
+repo_url: https://github.com/hychen11/omni-oss-sprit
+repo_name: hychen11/omni-oss-sprit
+edit_uri: edit/main/
+
+# 页面源是仓库根目录下作者每天在用的 README.md / PLAN.md / prs.md / log/ / notes/，
+# 原文件不搬不改。mkdocs 不允许 docs_dir 是配置文件所在目录的上级，所以：
+#   - docs_dir 指向一个空目录 web/docs（只为满足 mkdocs）；
+#   - hooks/sprint.py 在构建时把根目录的 md 直接登记成页面（原地读取，不复制），
+#     首页由 README.md 生成，逐日计划由 PLAN.md 按周拆页，日志按 log/ 下的文件自动进导航。
+# 细节见 web/README.md。
+docs_dir: docs
+site_dir: site   # 构建产物，已 gitignore
+
+hooks:
+  - hooks/sprint.py
+
+# make serve 时，改了根目录这些文件（包括新增日志）会自动重建
+watch:
+  - ../README.md
+  - ../PLAN.md
+  - ../prs.md
+  - ../log
+  - ../notes
+
+theme:
+  name: material
+  custom_dir: theme
+  language: zh
+  font:
+    text: Inter            # 中文回落到系统字体（苹方 / 思源黑体）
+    code: JetBrains Mono
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.tooltips
+    - search.share
+    - content.action.edit
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到浅色模式
+  icon:
+    logo: material/rocket-launch-outline
+    repo: fontawesome/brands/github
+
+plugins:
+  - search:
+      lang: zh
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.mark
+  - pymdownx.keys
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_javascript:
+  - javascripts/sprint.js
+
+extra_css:
+  - stylesheets/extra.css    # 与 MLSys 笔记站同一份（--mls-* 配色变量）
+  - stylesheets/sprint.css   # 本站补充：统计条、并行线卡片、进度条、今天高亮
+
+# 「逐日计划」的分周页面和「日志」下的日期页面由 hooks/sprint.py 在构建时补进来，
+# 这里只写固定部分。新增 log/YYYY-MM-DD.md 不需要改这里。
+nav:
+  - 首页: index.md
+  - 逐日计划:
+      - plan/index.md
+  - PR 追踪: prs.md
+  - 日志:
+      - log/README.md
+  - 笔记:
+      - nano-vllm vs mini-sglang: notes/nano-vllm-vs-mini-sglang.md
+      - 基模技术报告 / RL 实践: notes/foundation-models.md
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/hychen11/omni-oss-sprit
+
+validation:
+  links:
+    anchors: warn
